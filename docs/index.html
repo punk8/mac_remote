@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)">
   <title>Velo — Trackpad for Mac</title>
   <link rel="stylesheet" href="./assets/site.css">
-  <link rel="stylesheet" href="./assets/story.css">
+  <link rel="stylesheet" href="./assets/story.css?v=studio1">
   <script src="./assets/language.js"></script>
   <script src="./assets/hero-video.js" defer></script>
-  <script src="./assets/story.js" defer></script>
+  <script src="./assets/story.js?v=studio1" defer></script>
   <noscript><style>.language { display: none; } .noscript-zh.zh { display: block !important; }</style></noscript>
 </head>
 <body>
@@ -67,74 +67,39 @@
       <div class="story-stage">
         <div class="story-inner">
           <div class="hardware" aria-hidden="true">
-            <div class="studio-floor"></div>
-            <div class="laptop">
-              <div class="laptop-lid">
-                <div class="laptop-screen">
-                  <div class="desktop-surface"></div>
-                  <div class="desktop-toolbar"><i></i><i></i><i class="toolbar-target"></i></div>
-                  <div class="desktop-cursor"></div>
-                  <div class="loupe"><div class="loupe-detail"><i></i><i></i><i></i></div><span>2.5×</span></div>
-                </div>
-                <div class="laptop-camera"></div>
-              </div>
-              <div class="laptop-base"></div>
-            </div>
-            <div class="phone-rig">
-              <div class="phone">
-                <div class="phone-screen">
-                  <div class="portrait-ui">
-                    <div class="phone-preview"></div>
-                    <div class="phone-trackpad"><div class="touch-orb"></div></div>
-                  </div>
-                  <div class="landscape-ui">
-                    <div class="landscape-desktop"><div class="desktop-surface"></div><div class="desktop-window"><i></i><i></i><i></i><i></i></div></div>
-                    <div class="landscape-pad"><div class="right-click" title="Right click">⋯</div><div class="edge-scroll"><i></i></div></div>
-                  </div>
-                </div>
-                <div class="phone-island"></div>
-              </div>
-            </div>
-            <div class="connection">
-              <div class="connection-path"></div>
-              <div class="connection-status en" lang="en"><span>5G</span><span>Direct Connect</span><span>Connected</span></div>
-              <div class="connection-status zh" lang="zh-Hans"><span>5G</span><span>附近直连</span><span>已连接</span></div>
-              <div class="identity"><div class="identity-tile"><i class="face-emblem"><b></b></i><i class="verified-emblem"></i></div>
-              <p><span class="en" lang="en">Private &amp; Local</span><span class="zh" lang="zh-Hans">端到端加密</span></p></div>
-            </div>
+            <img class="story-poster" src="./assets/scroll/001.webp" alt="" width="1280" height="800" decoding="async">
+            <canvas class="story-canvas" width="1280" height="800"></canvas>
           </div>
           <div class="story-copy">
             <div class="chapter-copy">
-          <article class="chapter" id="chapter-1">
-            <p class="chapter-kicker"><span class="en" lang="en">120 Hz · True-Color Remote Screen</span><span class="zh" lang="zh-Hans">120 Hz · 原彩远程桌面</span></p>
-            <h2><span class="en" lang="en">Every move follows.</span><span class="zh" lang="zh-Hans">指尖一动，即刻跟随。</span></h2>
-            <p class="chapter-description"><span class="en" lang="en">Crisp, true-to-life wide-color Mac screen right in your hand.</span><span class="zh" lang="zh-Hans">忠实还原 Mac 广色域色彩，文字与界面清晰锐利</span></p>
-          </article>
-          <article class="chapter" id="chapter-2">
-            <p class="chapter-kicker"><span class="en" lang="en">2.5× Sniper Loupe</span><span class="zh" lang="zh-Hans">2.5 倍瞄准放大镜</span></p>
-            <h2><span class="en" lang="en">Land the tiny click.</span><span class="zh" lang="zh-Hans">小按钮，也能精准点中。</span></h2>
-            <p class="chapter-description"><span class="en" lang="en">The 2.5× loupe brings small controls into focus, so you can place the cursor before you click.</span><span class="zh" lang="zh-Hans">用 2.5 倍放大镜看清细小控件，定位后再下手。</span></p>
-          </article>
-          <article class="chapter" id="chapter-3">
-            <p class="chapter-kicker"><span class="en" lang="en">90° landscape</span><span class="zh" lang="zh-Hans">90° 横屏</span></p>
-            <h2><span class="en" lang="en">More room to work.</span><span class="zh" lang="zh-Hans">转到横屏，操作更从容。</span></h2>
-            <p class="chapter-description"><span class="en" lang="en">Rotate to put the desktop on the left and your thumb trackpad on the right. Scroll or right-click without covering the desktop.</span><span class="zh" lang="zh-Hans">左侧看桌面，右侧用拇指操控。滚动或右键点击时，画面依然完整。</span></p>
-          </article>
-          <article class="chapter" id="chapter-4">
-            <p class="chapter-kicker"><span class="en" lang="en">Direct Connect · Face ID</span><span class="zh" lang="zh-Hans">附近直连 · 面容 ID</span></p>
-            <h2><span class="en" lang="en">Close by is enough.</span><span class="zh" lang="zh-Hans">在附近，就能直连。</span></h2>
-            <p class="chapter-description"><span class="en" lang="en">No shared Wi-Fi needed — connects directly to your nearby Mac.</span><span class="zh" lang="zh-Hans">无需连接同一 Wi-Fi，靠近即可自动发现并跟手操控</span></p>
-            <p class="chapter-description"><span class="en" lang="en">End-to-end encrypted between your own devices. Zero cloud, zero tracking.</span><span class="zh" lang="zh-Hans">全程本地端到端加密直连，无云端中继，零数据收集</span></p>
-          </article>
+              <article class="chapter" id="chapter-1">
+                <p class="chapter-kicker"><span class="en" lang="en">120Hz · Display P3</span><span class="zh" lang="zh-Hans">120Hz · 原彩桌面</span></p>
+                <h2><span class="en" lang="en">Every move<br>in sync.</span><span class="zh" lang="zh-Hans">指尖一动，<br>即刻跟随。</span></h2>
+                <p class="chapter-description"><span class="en" lang="en">Slide a finger on your iPhone and the Mac pointer follows. See your desktop in full color as you go.</span><span class="zh" lang="zh-Hans">手指轻滑，Mac 光标同步跟随。在 iPhone 上，也能看见 Mac 桌面的丰富色彩。</span></p>
+              </article>
+              <article class="chapter" id="chapter-2">
+                <p class="chapter-kicker"><span class="en" lang="en">2.5× Sniper Loupe</span><span class="zh" lang="zh-Hans">2.5 倍狙击镜</span></p>
+                <h2><span class="en" lang="en">Right on<br>target.</span><span class="zh" lang="zh-Hans">放大细节，<br>精准点按。</span></h2>
+                <p class="chapter-description"><span class="en" lang="en">Magnify the area around the pointer to hit even the smallest button on the first try.</span><span class="zh" lang="zh-Hans">放大光标周围的画面。再小的按钮，也能看得清、点得准。</span></p>
+              </article>
+              <article class="chapter" id="chapter-3">
+                <p class="chapter-kicker"><span class="en" lang="en">Landscape Split View</span><span class="zh" lang="zh-Hans">横屏分屏</span></p>
+                <h2><span class="en" lang="en">Room for<br>your thumb.</span><span class="zh" lang="zh-Hans">左边看，<br>右边控。</span></h2>
+                <p class="chapter-description"><span class="en" lang="en">Turn your iPhone sideways. Scroll along the right edge or tap the lower left of the trackpad to right-click.</span><span class="zh" lang="zh-Hans">横过 iPhone，沿右侧边缘滑动即可滚动。轻点触控区左下角，就是右键。</span></p>
+              </article>
+              <article class="chapter" id="chapter-4">
+                <p class="chapter-kicker"><span class="en" lang="en">Direct Connect · Face ID</span><span class="zh" lang="zh-Hans">附近直连 · 面容 ID</span></p>
+                <h2><span class="en" lang="en">Close by.<br>Connected.</span><span class="zh" lang="zh-Hans">在附近，<br>就能直连。</span></h2>
+                <p class="chapter-description"><span class="en" lang="en">Connect to your Mac without sharing Wi-Fi. Unlock it with Face ID. Everything stays between your devices.</span><span class="zh" lang="zh-Hans">不必连上同一个 Wi-Fi。用面容 ID 解锁身边的 Mac，数据只在你的设备之间传输。</span></p>
+              </article>
             </div>
-            <nav class="chapter-rail" aria-label="Showcase chapters / 演示章节">
-              <span class="rail-track" aria-hidden="true"></span><span class="rail-progress" aria-hidden="true"></span>
-              <a href="#chapter-1" aria-label="120 Hz Trackpad and True-Color Remote Screen / 120 Hz 触控板与原彩远程桌面"><span>01</span></a>
-              <a href="#chapter-2" aria-label="2.5× Sniper Loupe / 2.5 倍瞄准放大镜"><span>02</span></a>
-              <a href="#chapter-3" aria-label="Landscape split screen / 横屏分屏"><span>03</span></a>
-              <a href="#chapter-4" aria-label="Direct Connect, Face ID, and Private &amp; Local / 附近直连、面容 ID 与端到端加密"><span>04</span></a>
-            </nav>
           </div>
+          <nav class="chapter-rail" aria-label="Showcase chapters / 演示章节">
+            <a href="#chapter-1" aria-label="Every move in sync. / 指尖一动，即刻跟随。"><span>01</span></a>
+            <a href="#chapter-2" aria-label="Right on target. / 放大细节，精准点按。"><span>02</span></a>
+            <a href="#chapter-3" aria-label="Room for your thumb. / 左边看，右边控。"><span>03</span></a>
+            <a href="#chapter-4" aria-label="Close by. Connected. / 在附近，就能直连。"><span>04</span></a>
+          </nav>
         </div>
       </div>
     </section>

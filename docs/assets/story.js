@@ -34,79 +34,152 @@
     });
   }
 
-  let activeChapter = -1;
-  function drawStory(progress) {
-    const gesture = ramp(progress, 0, .25);
-    const focus = ease(progress, .24, .40) * (1 - ease(progress, .47, .55));
-    const loupeTravel = ease(progress, .29, .43);
-    const click = ease(progress, .405, .429) * (1 - ease(progress, .448, .478));
-    const press = ease(progress, .413, .433) * (1 - ease(progress, .435, .46));
-    const rotation = ease(progress, .48, .69);
-    const landscape = ease(progress, .61, .695);
-    const scroll = ramp(progress, .59, .78);
-    const dark = ease(progress, .745, .86);
-    const connection = ease(progress, .775, .86);
-    const verified = ease(progress, .885, .953);
-    const highContrast = dark > .52;
+  // Keep compressed frames, not 120 full-size RGBA surfaces. Decode a moving
+  // window around the playhead, giving the destination priority on a fast fling.
+  const canvas = hardware.querySelector('canvas');
+  const context = canvas.getContext('2d', {alpha: false});
+  const last = 119;
+  const indices = Array.from({length: last + 1}, (_, i) => i);
+  const anchors = [0, 45, 73, 105, 117, 52, 86, 119];
+  const source = new Map(), ready = new Map(), pending = new Set(), decoding = new Set();
+  const attempts = new Map();
+  const economical = navigator.connection?.saveData;
+  const radius = matchMedia('(pointer: coarse)').matches ? 5 : 8;
+  let activeChapter = -1, wanted = 0, painted = -1, direction = 1;
+  let nearby = false, paintFrame = 0;
+  function around(index) {
+    const order = [index];
+    for (let gap = 1; gap <= radius; gap++) {
+      order.push(index + gap * direction, index - gap * direction);
+    }
+    return order.filter(i => i >= 0 && i <= last);
+  }
 
-    apply(stage, {
-      'studio-dark': dark,
-      'studio-ink': highContrast ? '245 245 247' : '10 10 12',
-      'studio-muted': highContrast ? '199 199 213' : dark > .31 ? '31 31 38' : '78 78 89',
-      'studio-line': highContrast ? '214 214 229' : '170 170 184',
-      'rail-progress': progress,
-    });
-    // One normalized coordinate drives both the phone touch and the Mac display cursor.
-    const cursorX = 23 + 56 * gesture;
-    const cursorY = 46 + Math.sin(gesture * Math.PI * 1.75) * 22;
-    apply(hardware, {
-      'cursor-x': `${cursorX}%`, 'cursor-y': `${cursorY}%`,
-      'cursor-alpha': 1 - ease(progress, .25, .32),
-      'laptop-x': `${-1.5 * focus - 10 * dark}%`,
-      'laptop-y': `${-3 * focus + 6 * dark}%`,
-      'laptop-scale': 1 + focus * .14 - rotation * .19 - dark * .085,
-      'laptop-alpha': (1 - rotation * .87) + .11 * dark,
-      'toolbar-alpha': focus,
-      'loupe-x': `${lerp(45, 81.3, loupeTravel)}%`,
-      'loupe-y': `${lerp(47, 29, loupeTravel)}%`,
-      'loupe-alpha': ease(progress, .255, .335) * (1 - ease(progress, .47, .52)),
-      'loupe-scale': .80 + .20 * loupeTravel - .1 * press,
-      click,
-      'phone-x': `${-155 * rotation + 20 * focus + 116 * dark}%`,
-      'phone-y': `${9 * rotation - 6 * dark}%`,
-      'phone-angle': `${90 * rotation}deg`,
-      'phone-scale': 1 + .85 * rotation - .75 * dark,
-      'phone-alpha': 1 - .64 * dark - .84 * focus,
-      'portrait-alpha': 1 - landscape,
-      'landscape-alpha': landscape,
-      'controls-alpha': ease(progress, .63, .715),
-      'desktop-scroll': `${-80 * scroll}%`,
-      'wall-scroll': `${-9 * scroll}%`,
-      'rail-thumb': `${260 * scroll}%`,
-      'connection-alpha': connection,
-      'path-alpha': ease(progress, .81, .91),
-      'first-pill': ease(progress, .77, .815) * (1 - .48 * ease(progress, .85, .9)),
-      'second-pill': ease(progress, .815, .87),
-      'third-pill': ease(progress, .855, .925),
-      'identity-scale': .75 + .25 * connection,
-      'verified-alpha': verified,
-      'face-scale': 1 - .24 * verified,
-      'check-scale': .55 + .45 * verified,
-    });
+  function resetFrames() {
+    ready.forEach(image => image.close?.());
+    ready.clear();
+    painted = -1;
+    if (paintFrame) cancelAnimationFrame(paintFrame);
+    paintFrame = 0;
+  }
 
-    const current = Math.min(chapters.length - 1, Math.floor(progress * 4));
-    chapters.forEach((chapter, index) => {
-      const start = index / 4;
-      const end = (index + 1) / 4;
-      const enter = index === 0 ? 1 : ease(progress, start - .003, start + .035);
-      const exit = index === chapters.length - 1 ? 0 : ease(progress, end - .043, end - .003);
-      chapter.style.opacity = (enter * (1 - exit)).toFixed(4);
-      chapter.style.transform = `translate3d(0,${(1 - enter - exit) * 10}px,0)`;
-      if (current !== activeChapter) {
-        chapter.setAttribute('aria-hidden', String(index !== current));
-        if (index === current) rail[index].setAttribute('aria-current', 'step');
-        else rail[index].removeAttribute('aria-current');
+  function paint() {
+    paintFrame = 0;
+    if (motion.matches || !context || !nearby || !ready.size) return;
+    const i = around(wanted).find(index => ready.has(index));
+    if (i == null || painted === i) return;
+    context.drawImage(ready.get(i), 0, 0, canvas.width, canvas.height);
+    painted = i;
+    canvas.dataset.frame = String(i + 1);
+    hardware.classList.add('is-painted');
+    // Match each change of lighting in the rendered cyclorama.
+    const level = 245 - Math.round(235 * (ease(i, 29, 39) - ease(i, 60, 72) + ease(i, 91, 103)));
+    const dark = level < 120;
+    stage.style.setProperty('--ground', 'rgb(' + level + ' ' + level + ' ' + (level + 2) + ')');
+    stage.style.setProperty('--type', dark ? '#fff' : '#101012');
+    stage.style.setProperty('--sub', level < 64 ? '#c2c2c9' : dark ? '#fff' : level < 189 ? '#09090b' : '#53535b');
+  }
+
+  function invalidate() {
+    if (!paintFrame && nearby && !motion.matches) paintFrame = requestAnimationFrame(paint);
+  }
+
+  async function unpack(i) {
+    decoding.add(i);
+    try {
+      const data = source.get(i);
+      let bitmap;
+      if ('createImageBitmap' in window) bitmap = await createImageBitmap(data);
+      else {
+        const url = URL.createObjectURL(data);
+        try {
+          bitmap = new Image();
+          bitmap.src = url;
+          await bitmap.decode();
+        } finally { URL.revokeObjectURL(url); }
       }
+      if (motion.matches || !nearby || Math.abs(i - wanted) > radius) bitmap.close?.();
+      else {
+        ready.set(i, bitmap);
+        invalidate();
+      }
+    } catch {
+      source.delete(i);
+    } finally {
+      decoding.delete(i);
+      preload();
+    }
+  }
+
+  async function load(i) {
+    pending.add(i);
+    const cancel = new AbortController();
+    const timer = setTimeout(() => cancel.abort(), 10000);
+    attempts.set(i, (attempts.get(i) || 0) + 1);
+    try {
+      const path = './assets/scroll/' + String(i + 1).padStart(3, '0') + '.webp';
+      const response = await fetch(path, {signal: cancel.signal, priority: i === wanted ? 'auto' : 'low'});
+      if (response.ok) source.set(i, await response.blob());
+    } catch {
+      // Keep the previous drawing or the HTML poster until another frame arrives.
+    } finally {
+      clearTimeout(timer);
+      pending.delete(i);
+      preload();
+    }
+  }
+
+  function preload() {
+    if (!nearby || !context || motion.matches) return;
+    const queue = around(wanted);
+    for (const [i, bitmap] of ready) {
+      if (Math.abs(wanted - i) > radius) {
+        ready.delete(i);
+        bitmap.close?.();
+      }
+    }
+    for (const i of queue) {
+      if (decoding.size >= 3) break;
+      if (source.has(i) && !decoding.has(i) && !ready.has(i)) unpack(i);
+    }
+    const order = economical ? queue : [wanted, ...anchors, ...queue, ...indices];
+    for (const i of order) {
+      if (pending.size >= (economical ? 2 : 6)) break;
+      if (!pending.has(i) && !source.has(i) && !(attempts.get(i) >= 3)) load(i);
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      if (nearby) { preload(); invalidate(); }
+      else resetFrames();
+    }, {rootMargin: '85% 0px'}).observe(story);
+  } else nearby = true;
+
+  // Put the settled product poses at the quarter stops. Spend more scroll
+  // distance on precise gestures, less on the drifts between them.
+  const poses = [[0, 1], [.14, 22], [.18, 30], [.25, 46], [.35, 53],
+    [.40, 59], [.50, 74], [.61, 83], [.66, 90], [.75, 106], [.98, 118], [1, 120]];
+  function frameAt(progress) {
+    const i = poses.findIndex(([stop]) => progress <= stop);
+    if (i <= 0) return 0;
+    const [start, a] = poses[i - 1], [end, b] = poses[i];
+    return Math.round(lerp(a, b, (progress - start) / (end - start))) - 1;
+  }
+
+  function drawStory(progress) {
+    const next = frameAt(progress);
+    if (next !== wanted) direction = Math.sign(next - wanted);
+    wanted = next;
+    preload();
+    if (painted !== wanted && nearby) paint();
+    const current = Math.floor(wanted / 30);
+    if (activeChapter === current) return;
+    chapters.forEach((chapter, i) => {
+      chapter.setAttribute('aria-hidden', String(i !== current));
+      if (i === current) rail[i].setAttribute('aria-current', 'step');
+      else rail[i].removeAttribute('aria-current');
     });
     activeChapter = current;
   }
@@ -174,14 +247,19 @@
         chapter.style.removeProperty('transform');
       }
       stage.removeAttribute('style');
-      hardware.removeAttribute('style');
-    } else measure();
+      hardware.classList.remove('is-painted');
+      rail.forEach(link => link.removeAttribute('aria-current'));
+      resetFrames();
+    } else {
+      measure();
+      if (nearby) preload();
+    }
   }
 
   rail.forEach((link, index) => link.addEventListener('click', event => {
     if (motion.matches || !metrics || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    scrollTo({top: metrics.storyTop + metrics.storyDistance * ((index + .32) / 4), behavior: 'smooth'});
+    scrollTo({top: metrics.storyTop + metrics.storyDistance * ([.08, .35, .61, .987][index]), behavior: 'smooth'});
   }));
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {

@@ -1,23 +1,13 @@
-# Mac Remote (MacHost)
+# Velo — Trackpad for Mac / 轻触 — Mac 无线触控板
 
-[下载最新版 / Download latest · MacHost-1.0.dmg](https://github.com/punk8/mac_remote/releases/latest/download/MacHost-1.0.dmg)
+**MacHost** pairs with **Velo** to turn your iPhone or iPad into a wireless trackpad and keyboard for your Mac, with optional Remote Desktop streaming.
 
-## 简体中文
+**MacHost** 是「**轻触**」的 Mac 配套应用。配对后，你可以用 iPhone 或 iPad 无线操控 Mac 的指针和键盘，也可以使用远程桌面。
 
-MacHost 让你通过 Mac Remote iOS 应用控制 Mac。
+- [Download MacHost-1.0.dmg / 下载 MacHost-1.0.dmg](https://github.com/punk8/mac_remote/releases/latest/download/MacHost-1.0.dmg)
+- [Setup and support / 安装和使用帮助](SUPPORT.md)
+- [Privacy policy / 隐私政策](PRIVACY.md)
 
-**系统要求**：macOS 13 或更高版本。通用版支持 Apple 芯片和 Intel 芯片。应用已使用 Developer ID 签名并通过 Apple 公证。
+MacHost requires macOS 13 or later. The universal build supports Apple silicon and Intel Macs, is Developer ID signed, and is Apple notarized.
 
-1. 打开下载的 DMG，将 `MacHost.app` 拖入「应用程序」文件夹。
-2. 启动 MacHost，按提示在「系统设置」中授予「辅助功能」权限。使用远程桌面时，按提示授予「屏幕录制」权限。
-3. 在 Mac 菜单栏打开 Mac Remote Host 并开启服务器，然后在 Mac Remote iOS 应用中选择这台 Mac 并按提示配对。
-
-## English
-
-MacHost lets you control your Mac from the Mac Remote app on iOS.
-
-**System requirements** are macOS 13 or later and an Apple silicon or Intel Mac. The universal app is Developer ID signed and Apple notarized.
-
-1. Open the downloaded DMG and drag `MacHost.app` into Applications.
-2. Launch MacHost and grant Accessibility in System Settings when prompted. For Remote Desktop, grant Screen Recording when prompted.
-3. Open Mac Remote Host from the Mac menu bar and turn on the server. Select this Mac in the Mac Remote iOS app and follow the pairing prompts.
+MacHost 需要 macOS 13 或更高版本。通用版支持 Apple 芯片和 Intel Mac，已使用 Developer ID 签名并通过 Apple 公证。

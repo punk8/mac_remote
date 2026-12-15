@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-language="en" data-title-en="Privacy Policy — Velo" data-title-zh="隐私政策 — 轻触">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read how Velo and MacHost handle device permissions and keep remote sessions local.">
+  <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)">
+  <title>Privacy Policy — Velo</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/language.js"></script>
+  <noscript><style>.language { display: none; } .noscript-zh.zh { display: block !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="en" lang="en">Skip to content</span><span class="zh" lang="zh-Hans">跳转到主要内容</span></a>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation / 主导航">
+      <a class="wordmark" href="../"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></a>
+      <a class="nav-link" href="../privacy/" aria-current="page"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-Hans">隐私</span></a>
+      <a class="nav-link" href="../support/"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">支持</span></a>
+      <div class="language" role="group" aria-label="Language / 语言">
+        <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" lang="zh-Hans" data-language="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </header>
+  <main class="document" id="main">
+    <article class="en" lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="intro">For Velo — Trackpad for Mac and its macOS companion, MacHost.</p>
+      <section><h2>Data collection</h2>
+        <p>Velo and MacHost collect no personal data, analytics, or telemetry. They do not track users, run advertising or analytics SDKs, or send remote-session content to the developer or any third party. No account with the developer is required.</p>
+      </section>
+      <section><h2>What stays on your devices</h2>
+        <p>Trackpad and keyboard input, Mac unlock credentials, and Display P3 Remote Desktop frames are exchanged only between your own paired devices. Sessions use local Wi-Fi or Apple peer-to-peer Wi-Fi (AWDL). Supported direct connections can also use Bluetooth Low Energy (BLE L2CAP) for pointer input and cursor updates. There is no cloud relay. Control, unlock, and video use TLS 1.3 between paired devices. The BLE pointer channel uses authenticated encryption with a session key, and UDP pointer packets are authenticated with session keys.</p>
+        <p>If you choose to save your Mac unlock credential, Velo stores it only in the local Keychain. When you request an unlock, the credential is sent through the encrypted connection to your paired Mac for that attempt. Velo and MacHost do not keep a history of your trackpad input, keystrokes, or screen frames.</p>
+      </section>
+      <section><h2>Permissions</h2>
+        <ul><li><strong>Local Network</strong> lets Velo discover, pair with, and connect to MacHost on your devices’ local network or direct Wi-Fi link.</li><li><strong>Bluetooth</strong> optionally enables low-latency pointer control over BLE when nearby devices are on different Wi-Fi networks.</li><li><strong>Face ID</strong> optionally verifies it’s you before Velo uses your saved Mac unlock credential. Face ID is handled by the system. Velo receives the authentication result and has no access to Face ID biometric data.</li><li><strong>Accessibility and Screen Recording on Mac</strong> let MacHost apply your remote input and stream your screen when you start Remote Desktop. Screen Recording is only needed for Remote Desktop.</li></ul>
+      </section>
+      <section><h2>Retention, deletion, and third parties</h2>
+        <p>Pairing information stays on your devices until you remove it. To end access, forget the Mac in Velo and remove the paired device in MacHost. You can revoke app permissions in your device’s Settings or System Settings. Contact us for help clearing a saved unlock credential.</p>
+        <p>Apple processes App Store purchases and restorations under its <a href="https://www.apple.com/legal/privacy/">privacy policy</a>. Velo uses the purchase status to enable Pro and does not receive your payment card details.</p>
+        <p>If you email us, we use the address and information you share to respond to your request. We keep support correspondence only as needed to handle the request. You can ask us to delete it or contact us with privacy questions at <a href="mailto:punk8sang@gmail.com">punk8sang@gmail.com</a>.</p>
+      </section>
+    </article>
+    <article class="zh noscript-zh" lang="zh-Hans">
+      <h1>隐私政策</h1>
+      <p class="intro">适用于「轻触 — Mac 无线触控板」及其 macOS 配套应用 MacHost。</p>
+      <section><h2>数据收集</h2>
+        <p>轻触和 MacHost 不收集个人数据、分析数据或遥测数据，不追踪用户，也不使用广告或分析 SDK。远程会话内容不会发送给开发者或任何第三方。使用应用无需注册开发者账号。</p>
+      </section>
+      <section><h2>哪些数据留在你的设备上</h2>
+        <p>触控板输入、键盘输入、Mac 解锁凭据及 Display P3 远程桌面画面只在你自己的已配对设备之间传输。会话使用本地 Wi‑Fi 或 Apple 点对点 Wi‑Fi（AWDL）。在支持的直连场景中，指针输入和光标更新也可使用低功耗蓝牙（BLE L2CAP）。应用不使用云端中继。控制、解锁和画面传输通过配对设备之间的 TLS 1.3 连接保护。BLE 指针通道使用会话密钥进行认证加密，UDP 指针数据包使用会话密钥进行认证。</p>
+        <p>如果你选择保存 Mac 解锁凭据，轻触只会将其存储在本机钥匙串中。当你发起解锁时，凭据会通过加密连接发送到已配对的 Mac，用于当次解锁。轻触和 MacHost 不保留触控板输入、按键或画面的历史记录。</p>
+      </section>
+      <section><h2>权限用途</h2>
+        <ul><li><strong>本地网络</strong>权限用于发现 MacHost、完成配对，并通过本地网络或 Wi‑Fi 直连与你的 Mac 通信。</li><li><strong>蓝牙</strong>是可选权限。附近设备连接不同 Wi‑Fi 网络时，可通过 BLE 降低指针操控延迟。</li><li><strong>面容 ID</strong>是可选权限，用于在轻触使用已保存的 Mac 解锁凭据前验证身份。面容 ID 由系统处理，轻触只接收验证结果，无法访问面容 ID 生物识别数据。</li><li><strong>Mac 上的辅助功能和屏幕录制</strong>权限分别用于执行你的远程输入，以及在你启动远程桌面后发送屏幕画面。只有远程桌面需要屏幕录制权限。</li></ul>
+      </section>
+      <section><h2>保留、删除和第三方服务</h2>
+        <p>配对信息保存在你的设备上，直到你将其删除。若要停止访问，可在轻触中忘记该 Mac，并在 MacHost 中移除已配对设备。你也可以在设备的「设置」或「系统设置」中撤销权限。如需协助清除已保存的解锁凭据，请联系我们。</p>
+        <p>App Store 购买与恢复由 Apple 根据其<a href="https://www.apple.com/legal/privacy/">隐私政策</a>处理。轻触使用购买状态启用 Pro，不会收到你的支付卡信息。</p>
+        <p>如果你通过电子邮件联系我们，我们会使用你的邮箱地址和你主动提供的信息回复，并仅在处理请求所需的期限内保留邮件。如需删除支持邮件或咨询隐私问题，请发送邮件至 <a href="mailto:punk8sang@gmail.com">punk8sang@gmail.com</a>。</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <a class="wordmark" href="../"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></a>
+      <a href="../privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-Hans">隐私政策</span></a>
+      <a href="../support/"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">使用帮助</span></a>
+      <a href="https://github.com/punk8/mac_remote/releases"><span class="en" lang="en">GitHub Releases</span><span class="zh" lang="zh-Hans">GitHub 版本发布</span></a>
+      <a href="mailto:punk8sang@gmail.com">punk8sang@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>

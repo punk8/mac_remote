@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="stylesheet" href="./assets/story.css?v=studio1">
   <script src="./assets/language.js"></script>
-  <script src="./assets/hero-video.js" defer></script>
   <script src="./assets/story.js?v=studio1" defer></script>
   <noscript><style>.language { display: none; } .noscript-zh.zh { display: block !important; }</style></noscript>
 </head>
@@ -51,15 +50,6 @@
       </div>
       <figure class="product" id="hero-showcase">
         <img class="hero-poster" src="assets/velo-hero-poster.jpg" alt="" width="1600" height="900" fetchpriority="high">
-        <template id="hero-video-template">
-          <video id="hero-video" autoplay loop muted playsinline preload="metadata" poster="assets/velo-hero-poster.jpg" aria-hidden="true">
-            <source src="assets/velo-hero.mp4" type="video/mp4">
-          </video>
-        </template>
-        <button class="video-toggle" type="button" aria-labelledby="video-toggle-label" hidden>
-          <span class="video-glyph" aria-hidden="true"></span>
-          <span class="visually-hidden" id="video-toggle-label"><span class="en" lang="en">Play demo video</span><span class="zh" lang="zh-Hans">播放演示视频</span></span>
-        </button>
       </figure>
     </section>
     </div>

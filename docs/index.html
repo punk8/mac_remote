@@ -9,6 +9,7 @@
   <title>Velo — Trackpad for Mac</title>
   <link rel="stylesheet" href="./assets/site.css">
   <script src="./assets/language.js"></script>
+  <script src="./assets/hero-video.js" defer></script>
   <noscript><style>.language { display: none; } .noscript-zh.zh { display: block !important; }</style></noscript>
 </head>
 <body>
@@ -18,6 +19,7 @@
       <a class="wordmark" href="./"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></a>
       <a class="nav-link" href="./privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-Hans">隐私</span></a>
       <a class="nav-link" href="./support/"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">支持</span></a>
+      <a class="nav-link nav-store" href="https://apps.apple.com/app/id6846955055">App Store</a>
       <div class="language" role="group" aria-label="Language / 语言">
         <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
         <button type="button" lang="zh-Hans" data-language="zh" aria-pressed="false">中文</button>
@@ -29,10 +31,33 @@
       <div>
         <h1 id="product-name"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></h1>
         <p class="hero-tagline"><span class="en" lang="en">Your iPhone.<br>Mac&#x27;s Trackpad.</span><span class="zh" lang="zh-Hans">把 iPhone，<br>变成 Mac 触控板。</span></p>
-        <a class="cta" href="https://github.com/punk8/mac_remote/releases/latest/download/MacHost-1.0.dmg"><span aria-hidden="true">↓</span><span class="en" lang="en">Download MacHost for macOS</span><span class="zh" lang="zh-Hans">下载 MacHost for macOS</span></a>
-        <p class="meta"><span class="en" lang="en">Universal (Apple Silicon &amp; Intel) · Apple Notarized · macOS 14+ · Free</span><span class="zh" lang="zh-Hans">通用版（Apple 芯片与 Intel）· Apple 公证 · macOS 14+ · 免费</span></p>
+        <div class="hero-downloads">
+          <div class="hero-download">
+            <a class="cta" href="https://apps.apple.com/app/id6846955055" aria-describedby="ios-download-details">
+              <span class="en" lang="en">Download on the App Store</span><span class="zh" lang="zh-Hans">前往 App Store 下载</span>
+            </a>
+            <p class="meta" id="ios-download-details"><span class="en" lang="en">iPhone &amp; iPad · Free with 7-Day Pro Trial</span><span class="zh" lang="zh-Hans">iPhone 与 iPad · 免费下载含 7 天 Pro 体验</span></p>
+          </div>
+          <div class="hero-download">
+            <a class="cta" href="https://github.com/punk8/mac_remote/releases/latest/download/MacHost-1.0.dmg" aria-describedby="mac-download-details">
+              <span class="en" lang="en">Download MacHost for macOS</span><span class="zh" lang="zh-Hans">下载 MacHost for macOS</span>
+            </a>
+            <p class="meta" id="mac-download-details"><span class="en" lang="en">Universal (Apple Silicon &amp; Intel) · Apple Notarized · macOS 14+ · Free</span><span class="zh" lang="zh-Hans">通用版（Apple 芯片与 Intel）· Apple 公证 · macOS 14+ · 免费</span></p>
+          </div>
+        </div>
       </div>
-      <figure class="product" aria-hidden="true"><img src="assets/velo-trackpad.jpg" alt="" width="1160" height="870" fetchpriority="high"></figure>
+      <figure class="product" id="hero-showcase">
+        <img class="hero-poster" src="assets/velo-hero-poster.jpg" alt="" width="1600" height="900" fetchpriority="high">
+        <template id="hero-video-template">
+          <video id="hero-video" autoplay loop muted playsinline preload="metadata" poster="assets/velo-hero-poster.jpg" aria-hidden="true">
+            <source src="assets/velo-hero.mp4" type="video/mp4">
+          </video>
+        </template>
+        <button class="video-toggle" type="button" aria-labelledby="video-toggle-label" hidden>
+          <span class="video-glyph" aria-hidden="true"></span>
+          <span class="visually-hidden" id="video-toggle-label"><span class="en" lang="en">Play demo video</span><span class="zh" lang="zh-Hans">播放演示视频</span></span>
+        </button>
+      </figure>
     </section>
     <section class="section" aria-labelledby="setup-title">
       <header class="section-head"><h2 id="setup-title"><span class="en" lang="en">Set up in three steps.</span><span class="zh" lang="zh-Hans">三步开始使用。</span></h2></header>
@@ -59,6 +84,7 @@
       <a class="wordmark" href="./"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></a>
       <a href="./privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-Hans">隐私政策</span></a>
       <a href="./support/"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">使用帮助</span></a>
+      <a href="https://apps.apple.com/app/id6846955055">App Store</a>
       <a href="https://github.com/punk8/mac_remote/releases"><span class="en" lang="en">GitHub Releases</span><span class="zh" lang="zh-Hans">GitHub 版本发布</span></a>
       <a href="mailto:punk8sang@gmail.com">punk8sang@gmail.com</a>
     </div>

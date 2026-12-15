@@ -8,8 +8,10 @@
   <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)">
   <title>Velo — Trackpad for Mac</title>
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/story.css">
   <script src="./assets/language.js"></script>
   <script src="./assets/hero-video.js" defer></script>
+  <script src="./assets/story.js" defer></script>
   <noscript><style>.language { display: none; } .noscript-zh.zh { display: block !important; }</style></noscript>
 </head>
 <body>
@@ -27,8 +29,9 @@
     </nav>
   </header>
   <main class="shell" id="main">
+    <div class="hero-track">
     <section class="hero" aria-labelledby="product-name">
-      <div>
+      <div class="hero-copy">
         <h1 id="product-name"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></h1>
         <p class="hero-tagline"><span class="en" lang="en">Your iPhone.<br>Mac&#x27;s Trackpad.</span><span class="zh" lang="zh-Hans">把 iPhone，<br>变成 Mac 触控板。</span></p>
         <div class="hero-downloads">
@@ -59,24 +62,87 @@
         </button>
       </figure>
     </section>
-    <section class="section" aria-labelledby="setup-title">
+    </div>
+    <section class="story-track" aria-label="Velo feature showcase / 轻触功能演示">
+      <div class="story-stage">
+        <div class="story-inner">
+          <div class="hardware" aria-hidden="true">
+            <div class="studio-floor"></div>
+            <div class="laptop">
+              <div class="laptop-lid">
+                <div class="laptop-screen">
+                  <div class="desktop-surface"></div>
+                  <div class="desktop-toolbar"><i></i><i></i><i class="toolbar-target"></i></div>
+                  <div class="desktop-cursor"></div>
+                  <div class="loupe"><div class="loupe-detail"><i></i><i></i><i></i></div><span>2.5×</span></div>
+                </div>
+                <div class="laptop-camera"></div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="phone-rig">
+              <div class="phone">
+                <div class="phone-screen">
+                  <div class="portrait-ui">
+                    <div class="phone-preview"></div>
+                    <div class="phone-trackpad"><div class="touch-orb"></div></div>
+                  </div>
+                  <div class="landscape-ui">
+                    <div class="landscape-desktop"><div class="desktop-surface"></div><div class="desktop-window"><i></i><i></i><i></i><i></i></div></div>
+                    <div class="landscape-pad"><div class="right-click" title="Right click">⋯</div><div class="edge-scroll"><i></i></div></div>
+                  </div>
+                </div>
+                <div class="phone-island"></div>
+              </div>
+            </div>
+            <div class="connection">
+              <div class="connection-path"></div>
+              <div class="connection-status"><span>5G</span><span>AWDL Direct</span><span>BLE L2CAP</span></div>
+              <div class="identity"><div class="identity-tile"><i class="face-emblem"><b></b></i><i class="verified-emblem"></i></div>
+              <p>TLS 1.3 · Local Only</p></div>
+            </div>
+          </div>
+          <div class="story-copy">
+            <div class="chapter-copy">
+          <article class="chapter" id="chapter-1">
+            <p class="chapter-kicker"><span class="en" lang="en">120 Hz · Display P3</span><span class="zh" lang="zh-Hans">120 Hz · Display P3</span></p>
+            <h2><span class="en" lang="en">Every move follows.</span><span class="zh" lang="zh-Hans">指尖一动，即刻跟随。</span></h2>
+            <p class="chapter-description"><span class="en" lang="en">Glide across the iPhone trackpad and watch the Mac cursor trace the same path in a wide-color remote desktop.</span><span class="zh" lang="zh-Hans">手指划过 iPhone 触控区，Mac 光标同步跟随。远程桌面保留 Display P3 广色域。</span></p>
+          </article>
+          <article class="chapter" id="chapter-2">
+            <p class="chapter-kicker"><span class="en" lang="en">2.5× Sniper Loupe</span><span class="zh" lang="zh-Hans">2.5 倍瞄准放大镜</span></p>
+            <h2><span class="en" lang="en">Land the tiny click.</span><span class="zh" lang="zh-Hans">小按钮，也能精准点中。</span></h2>
+            <p class="chapter-description"><span class="en" lang="en">The 2.5× loupe brings small controls into focus, so you can place the cursor before you click.</span><span class="zh" lang="zh-Hans">用 2.5 倍放大镜看清细小控件，定位后再下手。</span></p>
+          </article>
+          <article class="chapter" id="chapter-3">
+            <p class="chapter-kicker"><span class="en" lang="en">90° landscape</span><span class="zh" lang="zh-Hans">90° 横屏</span></p>
+            <h2><span class="en" lang="en">More room to work.</span><span class="zh" lang="zh-Hans">转到横屏，操作更从容。</span></h2>
+            <p class="chapter-description"><span class="en" lang="en">Rotate to put the desktop on the left and your thumb trackpad on the right. Scroll or right-click without covering the desktop.</span><span class="zh" lang="zh-Hans">左侧看桌面，右侧用拇指操控。滚动或右键点击时，画面依然完整。</span></p>
+          </article>
+          <article class="chapter" id="chapter-4">
+            <p class="chapter-kicker"><span class="en" lang="en">Direct connection · Face ID</span><span class="zh" lang="zh-Hans">点对点直连 · 面容 ID</span></p>
+            <h2><span class="en" lang="en">Close by is enough.</span><span class="zh" lang="zh-Hans">在附近，就能直连。</span></h2>
+            <p class="chapter-description"><span class="en" lang="en">Connect over AWDL without sharing Wi-Fi, with optional Bluetooth pointer control. Use Face ID before unlocking with a saved Mac credential.</span><span class="zh" lang="zh-Hans">无需连接同一 Wi‑Fi，即可通过 AWDL 直连，也可用蓝牙操控指针。使用已保存的解锁凭据前，可通过面容 ID 验证身份。</span></p>
+          </article>
+            </div>
+            <nav class="chapter-rail" aria-label="Showcase chapters / 演示章节">
+              <span class="rail-track" aria-hidden="true"></span><span class="rail-progress" aria-hidden="true"></span>
+              <a href="#chapter-1" aria-label="120 Hz Trackpad and Display P3 / 120 Hz 触控板与 Display P3"><span>01</span></a>
+              <a href="#chapter-2" aria-label="2.5× Sniper Loupe / 2.5 倍瞄准放大镜"><span>02</span></a>
+              <a href="#chapter-3" aria-label="Landscape split screen / 横屏分屏"><span>03</span></a>
+              <a href="#chapter-4" aria-label="Direct connection and Face ID / 直连与面容 ID"><span>04</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section setup" aria-labelledby="setup-title">
       <header class="section-head"><h2 id="setup-title"><span class="en" lang="en">Set up in three steps.</span><span class="zh" lang="zh-Hans">三步开始使用。</span></h2></header>
       <ol class="steps">
         <li><h3><span class="en" lang="en">Install MacHost</span><span class="zh" lang="zh-Hans">安装 MacHost</span></h3><p><span class="en" lang="en">Open the DMG and drag MacHost into Applications.</span><span class="zh" lang="zh-Hans">打开 DMG，将 MacHost 拖入「应用程序」。</span></p></li>
         <li><h3><span class="en" lang="en">Grant permissions</span><span class="zh" lang="zh-Hans">授予权限</span></h3><p><span class="en" lang="en">Launch MacHost. Drag its permission helper into the matching System Settings list to allow Accessibility and Screen Recording.</span><span class="zh" lang="zh-Hans">启动 MacHost，将权限助手中的 MacHost 拖入「系统设置」对应的列表，授予辅助功能和屏幕录制权限。</span></p></li>
         <li><h3><span class="en" lang="en">Connect in Velo</span><span class="zh" lang="zh-Hans">打开轻触并连接</span></h3><p><span class="en" lang="en">Turn on the MacHost server. Open Velo on iPhone or iPad, choose your Mac, and pair over local or peer-to-peer Wi-Fi. BLE L2CAP can carry pointer input on the direct link.</span><span class="zh" lang="zh-Hans">在 MacHost 中开启服务器，在 iPhone 或 iPad 上打开轻触，选择 Mac 并通过本地或点对点 Wi‑Fi 配对。直连时可用 BLE L2CAP 传输指针输入。</span></p></li>
       </ol>
-    </section>
-    <section class="section" aria-labelledby="feature-title">
-      <header class="section-head"><h2 id="feature-title"><span class="en" lang="en">Features</span><span class="zh" lang="zh-Hans">功能一览</span></h2></header>
-      <div class="feature-grid">
-        <article class="feature"><div class="feature-mark metric" aria-hidden="true">120 Hz</div><h3><span class="en" lang="en">120 Hz Trackpad</span><span class="zh" lang="zh-Hans">120 Hz 触控板</span></h3><p><span class="en" lang="en">Move, scroll, and click with responsive pointer control.</span><span class="zh" lang="zh-Hans">灵敏移动指针，顺畅滚动与点击。</span></p></article>
-        <article class="feature"><div class="feature-mark metric" aria-hidden="true">P3</div><h3><span class="en" lang="en">Display P3 Remote Desktop</span><span class="zh" lang="zh-Hans">Display P3 远程桌面</span></h3><p><span class="en" lang="en">Stream your Mac display in wide color with a BT.709 video matrix.</span><span class="zh" lang="zh-Hans">以 Display P3 广色域和 BT.709 视频矩阵串流 Mac 画面。</span></p></article>
-        <article class="feature"><div class="feature-mark " aria-hidden="true">AWDL + BLE L2CAP</div><h3><span class="en" lang="en">No Shared Wi-Fi Needed</span><span class="zh" lang="zh-Hans">无需同一 Wi‑Fi</span></h3><p><span class="en" lang="en">Nearby devices can connect over Apple peer-to-peer Wi-Fi, with optional Bluetooth pointer control.</span><span class="zh" lang="zh-Hans">附近设备可通过 Apple 点对点 Wi‑Fi 直连，也可使用蓝牙操控指针。</span></p></article>
-        <article class="feature"><div class="feature-mark metric" aria-hidden="true">2.5×</div><h3><span class="en" lang="en">2.5× Sniper Loupe</span><span class="zh" lang="zh-Hans">2.5 倍瞄准放大镜</span></h3><p><span class="en" lang="en">Magnify your target before clicking small controls on the remote desktop.</span><span class="zh" lang="zh-Hans">放大目标，精准点击远程桌面上的细小控件。</span></p></article>
-        <article class="feature"><div class="feature-mark " aria-hidden="true">Face ID</div><h3><span class="en" lang="en">Face ID Unlock</span><span class="zh" lang="zh-Hans">面容 ID 解锁</span></h3><p><span class="en" lang="en">Verify it’s you before using a saved Mac unlock credential.</span><span class="zh" lang="zh-Hans">在使用已保存的 Mac 解锁凭据前验证身份。</span></p></article>
-        <article class="feature"><div class="feature-mark " aria-hidden="true">TLS 1.3</div><h3><span class="en" lang="en">Strictly Local &amp; Private</span><span class="zh" lang="zh-Hans">本地直连，保护隐私</span></h3><p><span class="en" lang="en">Remote sessions stay between paired devices, with no cloud relay or analytics.</span><span class="zh" lang="zh-Hans">远程会话仅在已配对的设备之间进行，无云端中继或分析追踪。</span></p></article>
-      </div>
     </section>
   </main>
   <footer class="site-footer">

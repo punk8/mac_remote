@@ -97,17 +97,18 @@
             </div>
             <div class="connection">
               <div class="connection-path"></div>
-              <div class="connection-status"><span>5G</span><span>AWDL Direct</span><span>BLE L2CAP</span></div>
+              <div class="connection-status en" lang="en"><span>5G</span><span>Direct Connect</span><span>Connected</span></div>
+              <div class="connection-status zh" lang="zh-Hans"><span>5G</span><span>附近直连</span><span>已连接</span></div>
               <div class="identity"><div class="identity-tile"><i class="face-emblem"><b></b></i><i class="verified-emblem"></i></div>
-              <p>TLS 1.3 · Local Only</p></div>
+              <p><span class="en" lang="en">Private &amp; Local</span><span class="zh" lang="zh-Hans">端到端加密</span></p></div>
             </div>
           </div>
           <div class="story-copy">
             <div class="chapter-copy">
           <article class="chapter" id="chapter-1">
-            <p class="chapter-kicker"><span class="en" lang="en">120 Hz · Display P3</span><span class="zh" lang="zh-Hans">120 Hz · Display P3</span></p>
+            <p class="chapter-kicker"><span class="en" lang="en">120 Hz · True-Color Remote Screen</span><span class="zh" lang="zh-Hans">120 Hz · 原彩远程桌面</span></p>
             <h2><span class="en" lang="en">Every move follows.</span><span class="zh" lang="zh-Hans">指尖一动，即刻跟随。</span></h2>
-            <p class="chapter-description"><span class="en" lang="en">Glide across the iPhone trackpad and watch the Mac cursor trace the same path in a wide-color remote desktop.</span><span class="zh" lang="zh-Hans">手指划过 iPhone 触控区，Mac 光标同步跟随。远程桌面保留 Display P3 广色域。</span></p>
+            <p class="chapter-description"><span class="en" lang="en">Crisp, true-to-life wide-color Mac screen right in your hand.</span><span class="zh" lang="zh-Hans">忠实还原 Mac 广色域色彩，文字与界面清晰锐利</span></p>
           </article>
           <article class="chapter" id="chapter-2">
             <p class="chapter-kicker"><span class="en" lang="en">2.5× Sniper Loupe</span><span class="zh" lang="zh-Hans">2.5 倍瞄准放大镜</span></p>
@@ -120,17 +121,18 @@
             <p class="chapter-description"><span class="en" lang="en">Rotate to put the desktop on the left and your thumb trackpad on the right. Scroll or right-click without covering the desktop.</span><span class="zh" lang="zh-Hans">左侧看桌面，右侧用拇指操控。滚动或右键点击时，画面依然完整。</span></p>
           </article>
           <article class="chapter" id="chapter-4">
-            <p class="chapter-kicker"><span class="en" lang="en">Direct connection · Face ID</span><span class="zh" lang="zh-Hans">点对点直连 · 面容 ID</span></p>
+            <p class="chapter-kicker"><span class="en" lang="en">Direct Connect · Face ID</span><span class="zh" lang="zh-Hans">附近直连 · 面容 ID</span></p>
             <h2><span class="en" lang="en">Close by is enough.</span><span class="zh" lang="zh-Hans">在附近，就能直连。</span></h2>
-            <p class="chapter-description"><span class="en" lang="en">Connect over AWDL without sharing Wi-Fi, with optional Bluetooth pointer control. Use Face ID before unlocking with a saved Mac credential.</span><span class="zh" lang="zh-Hans">无需连接同一 Wi‑Fi，即可通过 AWDL 直连，也可用蓝牙操控指针。使用已保存的解锁凭据前，可通过面容 ID 验证身份。</span></p>
+            <p class="chapter-description"><span class="en" lang="en">No shared Wi-Fi needed — connects directly to your nearby Mac.</span><span class="zh" lang="zh-Hans">无需连接同一 Wi-Fi，靠近即可自动发现并跟手操控</span></p>
+            <p class="chapter-description"><span class="en" lang="en">End-to-end encrypted between your own devices. Zero cloud, zero tracking.</span><span class="zh" lang="zh-Hans">全程本地端到端加密直连，无云端中继，零数据收集</span></p>
           </article>
             </div>
             <nav class="chapter-rail" aria-label="Showcase chapters / 演示章节">
               <span class="rail-track" aria-hidden="true"></span><span class="rail-progress" aria-hidden="true"></span>
-              <a href="#chapter-1" aria-label="120 Hz Trackpad and Display P3 / 120 Hz 触控板与 Display P3"><span>01</span></a>
+              <a href="#chapter-1" aria-label="120 Hz Trackpad and True-Color Remote Screen / 120 Hz 触控板与原彩远程桌面"><span>01</span></a>
               <a href="#chapter-2" aria-label="2.5× Sniper Loupe / 2.5 倍瞄准放大镜"><span>02</span></a>
               <a href="#chapter-3" aria-label="Landscape split screen / 横屏分屏"><span>03</span></a>
-              <a href="#chapter-4" aria-label="Direct connection and Face ID / 直连与面容 ID"><span>04</span></a>
+              <a href="#chapter-4" aria-label="Direct Connect, Face ID, and Private &amp; Local / 附近直连、面容 ID 与端到端加密"><span>04</span></a>
             </nav>
           </div>
         </div>
@@ -141,7 +143,7 @@
       <ol class="steps">
         <li><h3><span class="en" lang="en">Install MacHost</span><span class="zh" lang="zh-Hans">安装 MacHost</span></h3><p><span class="en" lang="en">Open the DMG and drag MacHost into Applications.</span><span class="zh" lang="zh-Hans">打开 DMG，将 MacHost 拖入「应用程序」。</span></p></li>
         <li><h3><span class="en" lang="en">Grant permissions</span><span class="zh" lang="zh-Hans">授予权限</span></h3><p><span class="en" lang="en">Launch MacHost. Drag its permission helper into the matching System Settings list to allow Accessibility and Screen Recording.</span><span class="zh" lang="zh-Hans">启动 MacHost，将权限助手中的 MacHost 拖入「系统设置」对应的列表，授予辅助功能和屏幕录制权限。</span></p></li>
-        <li><h3><span class="en" lang="en">Connect in Velo</span><span class="zh" lang="zh-Hans">打开轻触并连接</span></h3><p><span class="en" lang="en">Turn on the MacHost server. Open Velo on iPhone or iPad, choose your Mac, and pair over local or peer-to-peer Wi-Fi. BLE L2CAP can carry pointer input on the direct link.</span><span class="zh" lang="zh-Hans">在 MacHost 中开启服务器，在 iPhone 或 iPad 上打开轻触，选择 Mac 并通过本地或点对点 Wi‑Fi 配对。直连时可用 BLE L2CAP 传输指针输入。</span></p></li>
+        <li><h3><span class="en" lang="en">Connect in Velo</span><span class="zh" lang="zh-Hans">打开轻触并连接</span></h3><p><span class="en" lang="en">Turn on MacHost. Open Velo on your iPhone or iPad, select your Mac, and pair. Your devices can connect directly when they’re nearby.</span><span class="zh" lang="zh-Hans">开启 MacHost，在 iPhone 或 iPad 上打开轻触，选择你的 Mac 并配对。设备在附近即可直连。</span></p></li>
       </ol>
     </section>
   </main>

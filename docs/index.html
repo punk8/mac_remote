@@ -18,6 +18,7 @@
   <header class="site-header">
     <nav class="shell nav" aria-label="Main navigation / 主导航">
       <a class="wordmark" href="./"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></a>
+      <a class="nav-link" href="./guide/"><span class="en" lang="en">Guide</span><span class="zh" lang="zh-Hans">使用指南</span></a>
       <a class="nav-link" href="./privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-Hans">隐私</span></a>
       <a class="nav-link" href="./support/"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">支持</span></a>
       <a class="nav-link nav-store" href="https://apps.apple.com/app/id6846955055">App Store</a>
@@ -105,6 +106,7 @@
   <footer class="site-footer">
     <div class="shell footer-content">
       <a class="wordmark" href="./"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></a>
+      <a href="./guide/"><span class="en" lang="en">User Guide</span><span class="zh" lang="zh-Hans">使用指南</span></a>
       <a href="./privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-Hans">隐私政策</span></a>
       <a href="./support/"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">使用帮助</span></a>
       <a href="https://apps.apple.com/app/id6846955055">App Store</a>
@@ -112,27 +114,6 @@
       <a href="mailto:punk8sang@gmail.com">punk8sang@gmail.com</a>
     </div>
   </footer>
-  <script>
-    async function updateMacDownload() {
-      try {
-        const cdn = 'https://velo-dl.albu.me';
-        const response = await fetch(cdn + '/appcast.xml');
-        if (!response.ok) return;
-
-        const feed = new DOMParser().parseFromString(await response.text(), 'application/xml');
-        if (feed.querySelector('parsererror')) return;
-        const url = feed.querySelector('channel > item > enclosure')?.getAttribute('url');
-        const tag = url?.match(/\/releases\/download\/(v\d+\.\d+\.\d+)\//)?.[1];
-        if (!tag) return;
-
-        for (const link of document.querySelectorAll('[data-mac-download]')) {
-          link.href = cdn + '/releases/download/' + tag + '/MacHost-1.0.dmg';
-        }
-      } catch {
-        // Keep the static CDN link when the feed is unavailable.
-      }
-    }
-    updateMacDownload();
-  </script>
+  <script src="./assets/download.js"></script>
 </body>
 </html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-language="en" data-title-en="User Guide — Velo" data-title-zh="使用指南 — 轻触">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pair Velo with your Mac, learn trackpad gestures, share files and set up remote access.">
+  <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)">
+  <title>User Guide — Velo</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/guide.css">
+  <script src="../assets/language.js"></script>
+  <script src="../assets/guide.js" defer></script>
+  <noscript><style>.language { display: none; } .noscript-zh.zh { display: block !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="en" lang="en">Skip to content</span><span class="zh" lang="zh-Hans">跳转到主要内容</span></a>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation / 主导航">
+      <a class="wordmark" href="../"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></a>
+      <a class="nav-link" href="../guide/" aria-current="page"><span class="en" lang="en">Guide</span><span class="zh" lang="zh-Hans">使用指南</span></a>
+      <a class="nav-link" href="../privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-Hans">隐私</span></a>
+      <a class="nav-link" href="../support/"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">支持</span></a>
+      <a class="nav-link nav-store" href="https://apps.apple.com/app/id6846955055">App Store</a>
+      <div class="language" role="group" aria-label="Language / 语言">
+        <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" lang="zh-Hans" data-language="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </header>
+  <main class="shell guide" id="main">
+    <h1><span class="en" lang="en">User Guide</span><span class="zh" lang="zh-Hans">使用指南</span></h1>
+    <p class="intro"><span class="en" lang="en">Velo for iPhone 1.0.5 · MacHost 1.0.78</span><span class="zh" lang="zh-Hans">轻触 iPhone 版 1.0.5 · MacHost 1.0.78</span></p>
+    <div class="guide-layout">
+      <nav id="contents" aria-label="Contents / 目录">
+        <a href="#start"><span class="en" lang="en">Quick Start</span><span class="zh" lang="zh-Hans">快速上手</span></a>
+        <a href="#gestures"><span class="en" lang="en">Gestures</span><span class="zh" lang="zh-Hans">手势速查</span></a>
+        <a href="#actions"><span class="en" lang="en">Quick Actions</span><span class="zh" lang="zh-Hans">快捷操作</span></a>
+        <a href="#power"><span class="en" lang="en">Power &amp; Keep Awake</span><span class="zh" lang="zh-Hans">防休眠与电源</span></a>
+        <a href="#share"><span class="en" lang="en">Share to Mac</span><span class="zh" lang="zh-Hans">分享至 Mac</span></a>
+        <a href="#remote"><span class="en" lang="en">Remote &amp; Login Rescue</span><span class="zh" lang="zh-Hans">跨网与登录救援</span></a>
+        <a href="#screen"><span class="en" lang="en">Screen &amp; Audio</span><span class="zh" lang="zh-Hans">画面与声音</span></a>
+        <a href="#faq"><span class="en" lang="en">Troubleshooting</span><span class="zh" lang="zh-Hans">常见问题</span></a>
+      </nav>
+      <div class="chapters">
+        <section id="start">
+          <h2><span class="en" lang="en">Quick Start</span><span class="zh" lang="zh-Hans">快速上手</span></h2>
+          <ol class="setup-list">
+            <li><h3><span class="en" lang="en">Install MacHost</span><span class="zh" lang="zh-Hans">安装 MacHost</span></h3><p><span class="en" lang="en">On your Mac, <a data-mac-download href="https://velo-dl.albu.me/releases/download/v1.0.78/MacHost-1.0.dmg">download MacHost</a>. Open the DMG, drag MacHost to Applications and open it from there.</span><span class="zh" lang="zh-Hans">在 Mac 上<a data-mac-download href="https://velo-dl.albu.me/releases/download/v1.0.78/MacHost-1.0.dmg">下载 MacHost</a>。打开 DMG，将 MacHost 拖入「应用程序」，再从那里启动。</span></p></li>
+            <li><h3><span class="en" lang="en">Allow input and screen capture</span><span class="zh" lang="zh-Hans">授予控制和录屏权限</span></h3><p><span class="en" lang="en">In the setup window, click Accessibility for input, then Screen Recording for the desktop preview. For each permission, drag MacHost into the matching list under System Settings → Privacy &amp; Security and turn it on. Reopen MacHost if prompted.</span><span class="zh" lang="zh-Hans">在权限设置窗口依次点击「辅助功能」和「屏幕录制」，再将 MacHost 拖入「系统设置 → 隐私与安全性」中对应的列表。开启「辅助功能」以控制鼠标和键盘，开启「屏幕录制」以查看桌面。按系统提示重新打开 MacHost。</span></p></li>
+            <li><h3><span class="en" lang="en">Pair your iPhone</span><span class="zh" lang="zh-Hans">配对 iPhone</span></h3><p><span class="en" lang="en">If access is paused, click MacHost in the menu bar and choose Enable Remote Access. On the same local network, open <a href="https://apps.apple.com/app/id6846955055">Velo</a> and allow Local Network access. Select your Mac under Nearby Macs. The first time, enter the six digits shown on the Mac and tap ✓.</span><span class="zh" lang="zh-Hans">若远程访问已暂停，在 Mac 菜单栏点开 MacHost，选择「开启远程访问」。让 iPhone 和 Mac 接入同一局域网，打开<a href="https://apps.apple.com/app/id6846955055">轻触</a>并允许访问「本地网络」。在自动发现的「附近的 Mac」中选择设备。首次连接时，输入 Mac 上显示的六位配对码，点按 ✓。</span></p></li>
+          </ol>
+          <a class="back" href="#contents"><span class="en" lang="en">Back to contents ↑</span><span class="zh" lang="zh-Hans">返回目录 ↑</span></a>
+        </section>
+        <section id="gestures">
+          <h2><span class="en" lang="en">Touchpad &amp; Gestures</span><span class="zh" lang="zh-Hans">触控板与手势速查</span></h2>
+          <dl>
+            <div><dt><span class="en" lang="en">One finger</span><span class="zh" lang="zh-Hans">单指</span></dt><dd><span class="en" lang="en">Slide to move the pointer. Tap to click or tap twice to double-click. With the keyboard open, a tap dismisses it first.</span><span class="zh" lang="zh-Hans">滑动移动光标，轻点单击，连点两次双击。键盘展开时，轻点会先收起键盘。</span></dd></div>
+            <div><dt><span class="en" lang="en">Right-click</span><span class="zh" lang="zh-Hans">右键</span></dt><dd><span class="en" lang="en">Tap with two fingers or tap the lower-left corner of the trackpad.</span><span class="zh" lang="zh-Hans">双指轻点，或单指轻点触控板左下角。</span></dd></div>
+            <div><dt><span class="en" lang="en">Scroll</span><span class="zh" lang="zh-Hans">滚动</span></dt><dd><span class="en" lang="en">Slide two fingers, or run one finger along the lower-right scroll strip.</span><span class="zh" lang="zh-Hans">双指滑动，或在右下方的滚动条上单指滑动。</span></dd></div>
+            <div><dt><span class="en" lang="en">Zoom in an app</span><span class="zh" lang="zh-Hans">应用内缩放</span></dt><dd><span class="en" lang="en">Pinch on the trackpad to send ⌘− or spread two fingers to send ⌘= in apps that support these shortcuts.</span><span class="zh" lang="zh-Hans">在触控板上双指捏合发送 ⌘−，张开发送 ⌘=，可在支持这些快捷键的 Mac 应用中缩放。</span></dd></div>
+            <div><dt><span class="en" lang="en">Drag</span><span class="zh" lang="zh-Hans">拖拽</span></dt><dd><span class="en" lang="en">Move three fingers together. Lift and touch down again within 0.4 seconds to continue. For one finger, enable Tap-and-Drag in Trackpad Settings, tap once, then quickly touch the same spot and drag.</span><span class="zh" lang="zh-Hans">三指一起移动。抬手后在 0.4 秒内重新落指可继续拖拽。也可在「触控板设置」开启「轻点后拖移」，单指轻点后迅速在原处按住拖动。</span></dd></div>
+            <div><dt><span class="en" lang="en">Four fingers</span><span class="zh" lang="zh-Hans">四指</span></dt><dd><span class="en" lang="en">Swipe sideways to switch Spaces, up for Mission Control or down for Esc.</span><span class="zh" lang="zh-Hans">左右滑切换桌面，上滑打开调度中心，下滑发送 Esc。</span></dd></div>
+            <div><dt><span class="en" lang="en">Window layout</span><span class="zh" lang="zh-Hans">窗口布局</span></dt><dd><span class="en" lang="en">Hold both side edges and push inward. The grid is 1 × 2 on portrait displays and 2 × 2 otherwise. Drag across adjacent tiles and release to fit the window to that area.</span><span class="zh" lang="zh-Hans">同时按住左右边缘向内推，调出布局网格。竖向显示器为 1 × 2，其余为 2 × 2。划过相邻格子后松手，让窗口占据选中区域。</span></dd></div>
+            <div><dt><span class="en" lang="en">Desktop preview</span><span class="zh" lang="zh-Hans">桌面预览</span></dt><dd><span class="en" lang="en">Pinch the preview or fullscreen desktop to zoom. In the preview, drag with one finger to pan and double-tap to reset.</span><span class="zh" lang="zh-Hans">在预览或全屏画面上双指捏合或张开缩放。在分屏预览中，放大后可单指拖动画面，双击还原。</span></dd></div>
+            <div><dt><span class="en" lang="en">Portrait &amp; landscape</span><span class="zh" lang="zh-Hans">竖屏与横屏</span></dt><dd><span class="en" lang="en">Pull the handle down to see the desktop and again for fullscreen. Rotate iPhone sideways for the desktop on the left and trackpad on the right. Drag the divider right for fullscreen.</span><span class="zh" lang="zh-Hans">竖屏下拉把手显示桌面，再下拉进入全屏。将 iPhone 横过来，左边看桌面，右边用触控板，向右拖分隔条可进入全屏。</span></dd></div>
+            <div><dt><span class="en" lang="en">Switch Macs</span><span class="zh" lang="zh-Hans">切换 Mac</span></dt><dd><span class="en" lang="en">Tap the top status pill for the Mac list. With multiple Macs available, swipe left on the pill for the next Mac or right for the previous one. Pair each Mac on first use.</span><span class="zh" lang="zh-Hans">点按顶部状态胶囊打开设备列表。有多台 Mac 可用时，直接在胶囊上向左轻滑切到下一台，向右切回上一台。每台 Mac 首次使用时需配对。</span></dd></div>
+          </dl>
+          <h3><span class="en" lang="en">Sniper Loupe</span><span class="zh" lang="zh-Hans">狙击镜</span></h3>
+          <p><span class="en" lang="en">Tap the scope to magnify until the next left click. Hold for a quick look, or double-tap to keep it on and tap once to turn it off.</span><span class="zh" lang="zh-Hans">点按准星放大光标周围，下一次左键点击后退出。按住临时查看，松开还原。双击准星持续放大，再点一次关闭。</span></p>
+          <h3><span class="en" lang="en">Keyboard &amp; clipboard</span><span class="zh" lang="zh-Hans">键盘与剪贴板</span></h3>
+          <p><span class="en" lang="en">Tap the keyboard button to type. With Auto-Popup Keyboard enabled in MacHost, the keyboard also opens when the Mac reports a focused text field. Use Cmd, Opt or Ctrl on the shortcut bar for key combinations. Enable Auto-Sync Clipboard in Velo settings and MacHost → General to share the clipboard.</span><span class="zh" lang="zh-Hans">点按键盘按钮输入文字。MacHost 开启自动弹出键盘后，检测到输入框获得焦点时也会弹出键盘。用快捷栏的 Cmd、Opt 或 Ctrl 组合按键。在轻触设置和 MacHost「触控与通用」中开启「自动同步剪贴板」即可共享剪贴板。</span></p>
+          <a class="back" href="#contents"><span class="en" lang="en">Back to contents ↑</span><span class="zh" lang="zh-Hans">返回目录 ↑</span></a>
+        </section>
+        <section id="actions">
+          <h2><span class="en" lang="en">Quick Actions &amp; Presenter</span><span class="zh" lang="zh-Hans">动态快捷操作与翻页笔</span></h2>
+          <p><span class="en" lang="en">Tap the lightning bolt in the default bottom bar. The top row of Quick Actions follows the active Mac app when supported.</span><span class="zh" lang="zh-Hans">点按默认底栏的闪电图标，打开「快捷操作」。Mac 前台应用受支持时，面板顶部会自动显示对应操作。</span></p>
+          <dl>
+            <div><dt><span class="en" lang="en">Safari · Chrome</span><span class="zh" lang="zh-Hans">Safari · Chrome</span></dt><dd><span class="en" lang="en">Switch or close tabs, reload the page or focus the address bar.</span><span class="zh" lang="zh-Hans">切换或关闭标签页、重新载入、定位到地址栏。</span></dd></div>
+            <div><dt><span class="en" lang="en">Music · IINA · VLC</span><span class="zh" lang="zh-Hans">音乐 · IINA · VLC</span></dt><dd><span class="en" lang="en">Play or pause, rewind, fast-forward, mute or toggle fullscreen.</span><span class="zh" lang="zh-Hans">播放或暂停、快退、快进、静音、切换全屏。</span></dd></div>
+            <div><dt><span class="en" lang="en">Terminal · iTerm2</span><span class="zh" lang="zh-Hans">终端 · iTerm2</span></dt><dd><span class="en" lang="en">Open a tab, switch tabs or clear the terminal.</span><span class="zh" lang="zh-Hans">新建或切换标签页、清屏。</span></dd></div>
+            <div><dt><span class="en" lang="en">Xcode · VS Code</span><span class="zh" lang="zh-Hans">Xcode · VS Code</span></dt><dd><span class="en" lang="en">Build, run or switch tabs. Show the Xcode console or the VS Code terminal.</span><span class="zh" lang="zh-Hans">构建、运行、切换标签页，打开 Xcode 控制台或 VS Code 终端。</span></dd></div>
+          </dl>
+          <h3><span class="en" lang="en">Keynote &amp; PowerPoint</span><span class="zh" lang="zh-Hans">Keynote 与 PowerPoint</span></h3>
+          <p><span class="en" lang="en">Choose Start Slideshow to begin presenting. Open Presenter for two large slide buttons and an elapsed timer that starts when the view opens. Tap Done to close it.</span><span class="zh" lang="zh-Hans">选择「开始播放」放映幻灯片。打开「翻页笔」后，用两个大按钮控制上一页和下一页。顶部从打开时开始计时，点按「完成」退出。</span></p>
+          <h3><span class="en" lang="en">Pin an app or shortcut</span><span class="zh" lang="zh-Hans">置顶应用或快捷键</span></h3>
+          <p><span class="en" lang="en">With Pro, tap the status pill and go to Touch &amp; Quick Actions → Quick Actions → +. Choose Mac Apps or Custom Shortcut. Long-press the added action and choose Pin or Unpin.</span><span class="zh" lang="zh-Hans">Pro 用户点按顶部状态胶囊，在「触控与快捷操作」下打开「快捷操作」，点按 +，选择「Mac 应用」或「自定义快捷键」。长按添加的操作，选择「置顶」或「取消置顶」。</span></p>
+          <a class="back" href="#contents"><span class="en" lang="en">Back to contents ↑</span><span class="zh" lang="zh-Hans">返回目录 ↑</span></a>
+        </section>
+        <section id="power">
+          <h2><span class="en" lang="en">Power &amp; Keep Awake</span><span class="zh" lang="zh-Hans">防休眠与电源控制</span></h2>
+          <h3><span class="en" lang="en">Keep Awake</span><span class="zh" lang="zh-Hans">防休眠</span></h3>
+          <p><span class="en" lang="en">Tap the cup near the top of Quick Actions to keep your Mac awake for one hour. Tap again to stop. In the adjacent menu, choose 1 Hour for a live countdown or Until Turned Off for ∞.</span><span class="zh" lang="zh-Hans">点按「快捷操作」上方的咖啡杯，默认防休眠一小时，再点关闭。点旁边的时长菜单，选「1 小时」查看实时倒计时，或选「直到手动关闭」，此时显示 ∞。</span></p>
+          <h3><span class="en" lang="en">Power</span><span class="zh" lang="zh-Hans">电源</span></h3>
+          <p><span class="en" lang="en">Choose Sleep Display to turn off just the screen. Sleep and Restart ask for confirmation and disconnect the session.</span><span class="zh" lang="zh-Hans">在「电源」菜单选择「仅熄屏」可关闭屏幕，让 Mac 继续运行。选择「睡眠」或「重启」后需要确认，执行时会断开远程连接。</span></p>
+          <a class="back" href="#contents"><span class="en" lang="en">Back to contents ↑</span><span class="zh" lang="zh-Hans">返回目录 ↑</span></a>
+        </section>
+        <section id="share">
+          <h2><span class="en" lang="en">Share to Mac</span><span class="zh" lang="zh-Hans">分享文件与图片到 Mac</span></h2>
+          <h3><span class="en" lang="en">Choose a paired Mac</span><span class="zh" lang="zh-Hans">选择已配对的 Mac</span></h3>
+          <p><span class="en" lang="en">In Photos, Files or another app, select images or files and tap Share → Velo. If Velo finds just one paired Mac, sending starts automatically. Otherwise, tap a paired Mac. Share up to 32 files at a time, each up to 100 MiB.</span><span class="zh" lang="zh-Hans">在「照片」「文件」或其他支持分享文件的 App 中选好图片或文件，点按「分享 → Velo」。若只发现一台已配对的 Mac，Velo 会自动发送。有多台时，点选目标 Mac。一次最多 32 个文件，每个最大 100 MiB。</span></p>
+          <h3><span class="en" lang="en">Send across networks</span><span class="zh" lang="zh-Hans">跨网传输</span></h3>
+          <p><span class="en" lang="en">Velo tries available direct routes, including the local network. If these fail and a destination is available through built-in Tailscale, the extension hands off to Velo. Open Velo if prompted to finish sending.</span><span class="zh" lang="zh-Hans">Velo 会尝试局域网等可用的直连路径。跨网时，若直连失败且内置 Tailscale 有可用的目标地址，分享扩展会自动交给 Velo 接力传输。若出现提示，请打开 Velo 继续发送。</span></p>
+          <h3><span class="en" lang="en">Find the file</span><span class="zh" lang="zh-Hans">查找文件</span></h3>
+          <p><span class="en" lang="en">MacHost saves files in <code>~/Downloads/Velo</code>. Allow MacHost notifications and click the notification to reveal the files in Finder.</span><span class="zh" lang="zh-Hans">文件保存到 Mac 上的 <code>~/Downloads/Velo</code>。允许 MacHost 发送通知后，点击收件通知即可在访达中定位。</span></p>
+          <a class="back" href="#contents"><span class="en" lang="en">Back to contents ↑</span><span class="zh" lang="zh-Hans">返回目录 ↑</span></a>
+        </section>
+        <section id="remote">
+          <h2><span class="en" lang="en">Remote &amp; Login Rescue</span><span class="zh" lang="zh-Hans">跨网连接、远程解锁与登录救援</span></h2>
+          <h3><span class="en" lang="en">Connect with Tailscale</span><span class="zh" lang="zh-Hans">通过 Tailscale 跨网连接</span></h3>
+          <p><span class="en" lang="en">In MacHost → This Mac &amp; Devices, sign in to Tailscale. Tap the status pill on iPhone and sign in under Tailscale. Join the same Tailscale network and select your online Mac. No public IP is required.</span><span class="zh" lang="zh-Hans">在 MacHost「本机与设备」中登录 Tailscale。点按 iPhone 顶部状态胶囊，在 Tailscale 下登录。两端加入同一 Tailscale 网络后，选择在线的 Mac 即可连接，无需公网 IP。</span></p>
+          <h3><span class="en" lang="en">Unlock a locked Mac</span><span class="zh" lang="zh-Hans">远程解锁锁屏</span></h3>
+          <p><span class="en" lang="en">On the Mac, open System Settings → General → Sharing. Turn on Screen Sharing and allow your account. Connect from the paired iPhone, tap Unlock and enter your Mac login password.</span><span class="zh" lang="zh-Hans">在 Mac「系统设置 → 通用 → 共享」中开启「屏幕共享」，允许当前账户访问。用已配对的 iPhone 连接锁定的 Mac，轻点「解锁」，输入 Mac 登录密码。</span></p>
+          <h3><span class="en" lang="en">Prepare for a restart or logout</span><span class="zh" lang="zh-Hans">提前设置登录救援</span></h3>
+          <p><span class="en" lang="en">Keep Remote Access on. In MacHost → Permissions, enable Login-Window Rescue Daemon. If asked, open Login Items settings and approve the background item. Enable Launch at Login in General and check for “Rescue synced · Ready” in Permissions.</span><span class="zh" lang="zh-Hans">保持「远程访问」开启。在 MacHost「系统权限」中开启「登录界面后台守护」。若提示需要批准，打开「登录项」设置，允许后台项目。在「触控与通用」开启「开机自动启动」，回到「系统权限」确认显示「救援配置已同步 · 就绪」。</span></p>
+          <p><span class="en" lang="en">After logout or restart, wait for the macOS login window. Reconnect from the paired iPhone and unlock as above. If FileVault asks for a password before macOS starts, someone must unlock the disk locally first.</span><span class="zh" lang="zh-Hans">注销或重启后，等 Mac 进入 macOS 登录界面，用已配对的 iPhone 重新连接并按上述步骤解锁。若 FileVault 在系统启动前要求输入密码，需先在 Mac 本机解锁磁盘。</span></p>
+          <a class="back" href="#contents"><span class="en" lang="en">Back to contents ↑</span><span class="zh" lang="zh-Hans">返回目录 ↑</span></a>
+        </section>
+        <section id="screen">
+          <h2><span class="en" lang="en">Screen, Audio &amp; Virtual Display</span><span class="zh" lang="zh-Hans">远程画面、声音回传与虚拟屏</span></h2>
+          <h3><span class="en" lang="en">Control the live desktop</span><span class="zh" lang="zh-Hans">操作实时桌面</span></h3>
+          <p><span class="en" lang="en">Pull down the handle to preview your desktop. In fullscreen, open More and choose Switch to Direct Touch Mode to tap a target directly, or Switch to Trackpad Mode to move the pointer with relative swipes.</span><span class="zh" lang="zh-Hans">下拉把手查看实时桌面。全屏时打开「更多」，选「切换到直接触控模式」直接点按画面中的目标，或选「切换到触控板模式」相对移动光标。</span></p>
+          <h3><span class="en" lang="en">Listen on iPhone</span><span class="zh" lang="zh-Hans">在 iPhone 上听 Mac 的声音</span></h3>
+          <p><span class="en" lang="en">Allow Screen Recording for MacHost. Tap the speaker in the fullscreen controls to start Remote Audio. Adjust playback volume on iPhone independently of the Mac’s output volume. To silence the Mac during playback, enable Auto-mute remote Mac while streaming audio under Remote Audio in MacHost.</span><span class="zh" lang="zh-Hans">授予 MacHost 屏幕录制权限后，点按全屏工具栏的扬声器按钮开启「远程声音」，用 iPhone 独立调节回传声音的播放音量。若希望 Mac 同时静音，在 MacHost「远程声音」中开启「开启声音时自动静音远端 Mac」。</span></p>
+          <h3><span class="en" lang="en">Fit a portrait screen</span><span class="zh" lang="zh-Hans">适配竖屏</span></h3>
+          <p><span class="en" lang="en">Enable Adaptive Virtual Display in MacHost → General. On supported Macs, enter portrait fullscreen to use a virtual display sized for your phone. Tap the floating control and choose Return to Split Screen to exit.</span><span class="zh" lang="zh-Hans">在 MacHost「触控与通用」开启「全屏自适应虚拟屏」。Mac 支持时，进入竖屏全屏即可使用适配手机比例的虚拟显示器。点按悬浮控件，选择「返回分屏」退出。</span></p>
+          <a class="back" href="#contents"><span class="en" lang="en">Back to contents ↑</span><span class="zh" lang="zh-Hans">返回目录 ↑</span></a>
+        </section>
+        <section id="faq">
+          <h2><span class="en" lang="en">Troubleshooting &amp; FAQ</span><span class="zh" lang="zh-Hans">常见问题</span></h2>
+          <details><summary><span class="en" lang="en">Why can’t I find my Mac?</span><span class="zh" lang="zh-Hans">搜不到 Mac？</span></summary><p><span class="en" lang="en">Check that MacHost is running with Remote Access on. Allow Local Network access for Velo on iPhone and for MacHost if prompted. Use the same local network and check Nearby Macs again.</span><span class="zh" lang="zh-Hans">确认 MacHost 正在运行且「远程访问」已开启。在 iPhone 上允许 Velo 访问「本地网络」，Mac 端如有提示也请允许。让两端接入同一局域网，再查看「附近的 Mac」。</span></p></details>
+          <details><summary><span class="en" lang="en">Why can’t I move the pointer or see the desktop?</span><span class="zh" lang="zh-Hans">已授权，仍无法控制或查看桌面？</span></summary><p><span class="en" lang="en">Check Permissions in MacHost. Verify Accessibility for input and Screen Recording for video. Some macOS versions call it Screen &amp; System Audio Recording. Check the copy in Applications, then quit and reopen MacHost.</span><span class="zh" lang="zh-Hans">在 MacHost「系统权限」检查「辅助功能」和「屏幕录制」，前者负责输入，后者负责画面。部分系统显示为「屏幕与系统音频录制」。确认已给「应用程序」中的 MacHost 授权，退出后重新打开。</span></p></details>
+          <details><summary><span class="en" lang="en">Why can’t I connect away from home?</span><span class="zh" lang="zh-Hans">跨网连不上？</span></summary><p><span class="en" lang="en">Confirm that the Mac is awake, Remote Access is on and both devices are online in the same Tailscale network. If Retry Tailscale appears on iPhone, tap it and select the Mac again.</span><span class="zh" lang="zh-Hans">确认 Mac 处于唤醒状态、「远程访问」已开启，两端在同一个 Tailscale 网络中在线。若 iPhone 显示「重试 Tailscale」，点按后重新选择 Mac。</span></p></details>
+          <details><summary><span class="en" lang="en">Where are the power controls?</span><span class="zh" lang="zh-Hans">快捷操作里没有电源栏？</span></summary><p><span class="en" lang="en">The row appears when the connected host supports power controls. Update MacHost, reconnect and open Quick Actions again. If the controls are dimmed, unlock the Mac first.</span><span class="zh" lang="zh-Hans">连接的 MacHost 支持电源控制时才会显示此栏。升级 MacHost，重新连接后再打开「快捷操作」。若按钮呈灰色，请先解锁 Mac。</span></p></details>
+          <details><summary><span class="en" lang="en">Why does remote unlock fail?</span><span class="zh" lang="zh-Hans">远程解锁失败？</span></summary><p><span class="en" lang="en">Check Screen Sharing access for the account and verify the Mac password. Remote unlock supports 1–63 printable ASCII characters. After a restart, check the login rescue requirements above.</span><span class="zh" lang="zh-Hans">检查「屏幕共享」是否允许该账户访问，并确认 Mac 密码正确。远程解锁支持 1 至 63 个可打印 ASCII 字符。重启后请核对上方登录救援的条件。</span></p></details>
+          <a class="back" href="#contents"><span class="en" lang="en">Back to contents ↑</span><span class="zh" lang="zh-Hans">返回目录 ↑</span></a>
+        </section>
+        <p><span class="en" lang="en">Some features require Velo Pro or a compatible Mac. <a href="../support/">Get support</a></span><span class="zh" lang="zh-Hans">部分功能需要 Velo Pro 或兼容的 Mac。<a href="../support/">获取支持</a></span></p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <a class="wordmark" href="../"><span class="en" lang="en">Velo</span><span class="zh" lang="zh-Hans">轻触</span></a>
+      <a href="../guide/"><span class="en" lang="en">User Guide</span><span class="zh" lang="zh-Hans">使用指南</span></a>
+      <a href="../privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-Hans">隐私政策</span></a>
+      <a href="../support/"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">使用帮助</span></a>
+      <a href="https://apps.apple.com/app/id6846955055">App Store</a>
+      <a href="https://github.com/punk8/mac_remote/releases"><span class="en" lang="en">GitHub Releases</span><span class="zh" lang="zh-Hans">GitHub 版本发布</span></a>
+      <a href="mailto:punk8sang@gmail.com">punk8sang@gmail.com</a>
+    </div>
+  </footer>
+  <script src="../assets/download.js"></script>
+</body>
+</html>

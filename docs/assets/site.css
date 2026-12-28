@@ -142,7 +142,10 @@ p + p { margin-top: .8em; }
   .feature h3 { font-size: 1rem; }
   .feature p { font-size: .84rem; }
 }
+@media (max-width: 380px) {
+  .nav { gap: 8px; flex-wrap: wrap; padding-block: 8px; }
+  .language button { min-width: 36px; padding-inline: 5px; }
+}
 @media (max-width: 350px) {
-  .nav { flex-wrap: wrap; padding-block: 8px; }
   .feature-grid { grid-template-columns: 1fr; }
 }
